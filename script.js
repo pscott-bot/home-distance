@@ -124,7 +124,7 @@
   // ---------- location ----------
   function locate() {
     if (!('geolocation' in navigator)) { showStatus('This browser can’t share your location.'); return; }
-    showStatus('Finding you…');
+    if (!setupMode) showStatus('Finding you…');
     let first = true;
     watchId = navigator.geolocation.watchPosition((pos) => {
       me = { lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy };
