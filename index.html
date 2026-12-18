@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>How far from home?</title>
+  <meta name="theme-color" content="#f4efe6">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="map"></div>
+
+  <section id="readout" class="card" hidden>
+    <p class="label" id="label">From home</p>
+    <p class="distance"><span id="km">0</span><span class="unit">km</span></p>
+    <p class="sub" id="sub"></p>
+    <div class="actions">
+      <button id="replay" class="ghost" type="button">Replay</button>
+      <button id="changeHome" class="ghost" type="button">Change home</button>
+    </div>
+  </section>
+
+  <section id="status" class="card small" hidden></section>
+
+  <section id="setup" class="card" hidden>
+    <h1>Where's home?</h1>
+    <p class="sub">Saved on this device only.</p>
+    <button id="useHere" type="button">I'm at home now</button>
+    <form id="searchForm">
+      <input id="address" type="text" placeholder="Or type your address or Eircode" autocomplete="street-address">
+      <button type="submit" class="ghost">Find</button>
+    </form>
+    <p class="hint">You can also tap the map to drop the house.</p>
+    <p class="error" id="setupError"></p>
+    <button id="cancelSetup" class="link" type="button" hidden>Cancel</button>
+  </section>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
